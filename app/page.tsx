@@ -1,10 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card } from '@/components/ui/card'
-import { Users, UserPlus, Play, RotateCcw, Eye, EyeOff, Check, X } from 'lucide-react'
+import { Users, UserPlus, RotateCcw, Fingerprint, Check, X, ShieldAlert, Sparkles, Trophy } from 'lucide-react'
+
+// --- Types & Constants ---
 
 interface Player {
   id: string
@@ -13,39 +15,40 @@ interface Player {
   colorIndex: number
 }
 
+// Keeping the highly rated color palette
 const PLAYER_COLORS = [
-  { bg: 'bg-red-100', text: 'text-red-800', border: 'border-red-200' },
-  { bg: 'bg-orange-100', text: 'text-orange-800', border: 'border-orange-200' },
-  { bg: 'bg-amber-100', text: 'text-amber-800', border: 'border-amber-200' },
-  { bg: 'bg-yellow-100', text: 'text-yellow-800', border: 'border-yellow-200' },
-  { bg: 'bg-lime-100', text: 'text-lime-800', border: 'border-lime-200' },
-  { bg: 'bg-green-100', text: 'text-green-800', border: 'border-green-200' },
-  { bg: 'bg-emerald-100', text: 'text-emerald-800', border: 'border-emerald-200' },
-  { bg: 'bg-teal-100', text: 'text-teal-800', border: 'border-teal-200' },
-  { bg: 'bg-cyan-100', text: 'text-cyan-800', border: 'border-cyan-200' },
-  { bg: 'bg-sky-100', text: 'text-sky-800', border: 'border-sky-200' },
-  { bg: 'bg-blue-100', text: 'text-blue-800', border: 'border-blue-200' },
-  { bg: 'bg-indigo-100', text: 'text-indigo-800', border: 'border-indigo-200' },
-  { bg: 'bg-violet-100', text: 'text-violet-800', border: 'border-violet-200' },
-  { bg: 'bg-purple-100', text: 'text-purple-800', border: 'border-purple-200' },
-  { bg: 'bg-fuchsia-100', text: 'text-fuchsia-800', border: 'border-fuchsia-200' },
-  { bg: 'bg-pink-100', text: 'text-pink-800', border: 'border-pink-200' },
-  { bg: 'bg-rose-100', text: 'text-rose-800', border: 'border-rose-200' },
+  { bg: 'bg-red-500/10', text: 'text-red-400', border: 'border-red-500/20' },
+  { bg: 'bg-orange-500/10', text: 'text-orange-400', border: 'border-orange-500/20' },
+  { bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/20' },
+  { bg: 'bg-yellow-500/10', text: 'text-yellow-400', border: 'border-yellow-500/20' },
+  { bg: 'bg-lime-500/10', text: 'text-lime-400', border: 'border-lime-500/20' },
+  { bg: 'bg-green-500/10', text: 'text-green-400', border: 'border-green-500/20' },
+  { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/20' },
+  { bg: 'bg-teal-500/10', text: 'text-teal-400', border: 'border-teal-500/20' },
+  { bg: 'bg-cyan-500/10', text: 'text-cyan-400', border: 'border-cyan-500/20' },
+  { bg: 'bg-sky-500/10', text: 'text-sky-400', border: 'border-sky-500/20' },
+  { bg: 'bg-blue-500/10', text: 'text-blue-400', border: 'border-blue-500/20' },
+  { bg: 'bg-indigo-500/10', text: 'text-indigo-400', border: 'border-indigo-500/20' },
+  { bg: 'bg-violet-500/10', text: 'text-violet-400', border: 'border-violet-500/20' },
+  { bg: 'bg-purple-500/10', text: 'text-purple-400', border: 'border-purple-500/20' },
+  { bg: 'bg-fuchsia-500/10', text: 'text-fuchsia-400', border: 'border-fuchsia-500/20' },
+  { bg: 'bg-pink-500/10', text: 'text-pink-400', border: 'border-pink-500/20' },
+  { bg: 'bg-rose-500/10', text: 'text-rose-400', border: 'border-rose-500/20' },
 ]
 
-const IMPOSTOR_COLOR = { bg: 'bg-slate-800', text: 'text-red-500', border: 'border-slate-700' }
+const IMPOSTOR_COLOR = { bg: 'bg-rose-950/20', text: 'text-rose-500', border: 'border-rose-500/30' }
+const CREWMATE_COLOR = { bg: 'bg-emerald-950/20', text: 'text-emerald-500', border: 'border-emerald-500/30' }
 
 interface WordWithHint {
   word: string
   hint: string
 }
 
-// Associative logic: Word -> Abstract Hint
 const WORD_DATABASE: WordWithHint[] = [
   // Objects & Everyday Items
   { word: 'Mirror', hint: 'Reverse' },
   { word: 'Salad', hint: 'Leaves' },
-  { word: 'Duster', hint: 'Class' }, // Matches user request "dester - class"
+  { word: 'Duster', hint: 'Class' },
   { word: 'Umbrella', hint: 'Rain' },
   { word: 'Clock', hint: 'Time' },
   { word: 'Pillow', hint: 'Sleep' },
@@ -53,6 +56,11 @@ const WORD_DATABASE: WordWithHint[] = [
   { word: 'Key', hint: 'Lock' },
   { word: 'Phone', hint: 'Call' },
   { word: 'Book', hint: 'Read' },
+  { word: 'Chair', hint: 'Sit' },
+  { word: 'Table', hint: 'Legs' },
+  { word: 'Window', hint: 'Glass' },
+  { word: 'Door', hint: 'Knob' },
+  { word: 'Spoon', hint: 'Soup' },
 
   // Nature
   { word: 'Moon', hint: 'Tides' },
@@ -60,9 +68,11 @@ const WORD_DATABASE: WordWithHint[] = [
   { word: 'Fire', hint: 'Ash' },
   { word: 'Water', hint: 'Wet' },
   { word: 'Tree', hint: 'Roots' },
-  { word: 'Cloud', hint: 'Rain' },
+  { word: 'Cloud', hint: 'White' },
   { word: 'Snow', hint: 'Cold' },
   { word: 'Flower', hint: 'Petal' },
+  { word: 'Grass', hint: 'Green' },
+  { word: 'Sand', hint: 'Beach' },
 
   // Animals
   { word: 'Cat', hint: 'Purr' },
@@ -70,22 +80,28 @@ const WORD_DATABASE: WordWithHint[] = [
   { word: 'Bird', hint: 'Fly' },
   { word: 'Fish', hint: 'Swim' },
   { word: 'Snake', hint: 'Hiss' },
+  { word: 'Cow', hint: 'Moo' },
+  { word: 'Pig', hint: 'Mud' },
 
   // Vehicles
   { word: 'Car', hint: 'Drive' },
   { word: 'Plane', hint: 'Fly' },
   { word: 'Boat', hint: 'Sail' },
   { word: 'Train', hint: 'Track' },
+  { word: 'Bike', hint: 'Pedal' },
 
   // Food
   { word: 'Bread', hint: 'Yeast' },
   { word: 'Apple', hint: 'Pie' },
   { word: 'Egg', hint: 'Shell' },
   { word: 'Milk', hint: 'Cow' },
-  { word: 'Cake', hint: 'Birthday' },
+  { word: 'Cake', hint: 'Candle' },
+  { word: 'Pizza', hint: 'Cheese' },
 ]
 
 type GamePhase = 'setup' | 'card-reveal' | 'discussion' | 'revealed'
+
+// --- Components ---
 
 export default function ImpostorGame() {
   const [phase, setPhase] = useState<GamePhase>('setup')
@@ -95,17 +111,23 @@ export default function ImpostorGame() {
   const [currentHint, setCurrentHint] = useState('')
   const [impostor, setImpostor] = useState<Player | null>(null)
   const [currentPlayerIdx, setCurrentPlayerIdx] = useState(0)
-  const [cardRevealed, setCardRevealed] = useState(false)
+
+  // New State for Hold-to-Reveal
+  const [isHolding, setIsHolding] = useState(false)
+  const [revealProgress, setRevealProgress] = useState(0)
+  const holdIntervalRef = useRef<NodeJS.Timeout | null>(null)
+  const [cardFullyRevealed, setCardFullyRevealed] = useState(false)
+
   const [usedWords, setUsedWords] = useState<Set<string>>(new Set())
 
-  // Load players from local storage on mount
+  // --- Effects ---
+
   useEffect(() => {
     const savedPlayers = localStorage.getItem('impostor_players')
     if (savedPlayers) {
       try {
         const parsed = JSON.parse(savedPlayers)
         if (Array.isArray(parsed) && parsed.length > 0) {
-          // Reset game state for these players
           setPlayers(parsed.map(p => ({ ...p, isImpostor: false })))
         }
       } catch (e) {
@@ -114,12 +136,18 @@ export default function ImpostorGame() {
     }
   }, [])
 
-  // Save players to local storage whenever they change
   useEffect(() => {
     if (players.length > 0) {
       localStorage.setItem('impostor_players', JSON.stringify(players))
     }
   }, [players])
+
+  // CLEANUP: Stop interval on unmount or interaction end
+  useEffect(() => {
+    return () => stopholding()
+  }, [])
+
+  // --- Logic ---
 
   const addPlayer = () => {
     if (playerNameInput.trim() && players.length < 16) {
@@ -148,7 +176,6 @@ export default function ImpostorGame() {
         wordData = WORD_DATABASE[Math.floor(Math.random() * WORD_DATABASE.length)]
       }
     } else {
-      // Reset if all words used
       setUsedWords(new Set())
     }
 
@@ -164,14 +191,16 @@ export default function ImpostorGame() {
     setCurrentWord(wordData.word)
     setCurrentHint(wordData.hint)
     setCurrentPlayerIdx(0)
-    setCardRevealed(false)
+    setCardFullyRevealed(false) // Reset
+    setRevealProgress(0)
     setPhase('card-reveal')
   }
 
-  const handleCardSeen = () => {
+  const nextPlayer = () => {
     if (currentPlayerIdx < players.length - 1) {
       setCurrentPlayerIdx(currentPlayerIdx + 1)
-      setCardRevealed(false)
+      setCardFullyRevealed(false)
+      setRevealProgress(0)
     } else {
       setPhase('discussion')
     }
@@ -183,7 +212,8 @@ export default function ImpostorGame() {
 
   const playAgain = () => {
     setCurrentPlayerIdx(0)
-    setCardRevealed(false)
+    setCardFullyRevealed(false)
+    setRevealProgress(0)
     startGame()
   }
 
@@ -200,216 +230,325 @@ export default function ImpostorGame() {
     }
   }
 
+  // --- Hold Interaction Logic ---
+
+  const startHolding = () => {
+    if (cardFullyRevealed) return
+    setIsHolding(true)
+
+    // Fast reveal (approx 1s)
+    let progress = 0
+    holdIntervalRef.current = setInterval(() => {
+      progress += 5 // Adjust speed here
+      setRevealProgress(progress)
+      if (progress >= 100) {
+        setCardFullyRevealed(true)
+        stopholding()
+      }
+    }, 16) // 60fps
+  }
+
+  const stopholding = () => {
+    setIsHolding(false)
+    if (holdIntervalRef.current) {
+      clearInterval(holdIntervalRef.current)
+      holdIntervalRef.current = null
+    }
+    // If released before 100%, reset immediately (security feature)
+    setRevealProgress((prev) => prev >= 100 ? 100 : 0)
+  }
+
   const currentPlayer = players[currentPlayerIdx]
   const cardContent = currentPlayer?.isImpostor ? currentHint : currentWord
-  const roleLabel = currentPlayer?.isImpostor ? "YOU ARE THE IMPOSTOR" : "YOU ARE A CREWMATE"
+  const roleLabel = currentPlayer?.isImpostor ? "IMPOSTOR" : "CREWMATE"
+  const roleColor = currentPlayer?.isImpostor ? IMPOSTOR_COLOR : CREWMATE_COLOR
+
+  // --- Render Helpers ---
 
   return (
-    <div className="min-h-screen bg-neutral-900 text-neutral-100 font-sans selection:bg-rose-500 selection:text-white">
-      <div className="max-w-md mx-auto min-h-screen flex flex-col p-4 md:p-6">
+    <div className="min-h-screen bg-neutral-950 text-neutral-100 font-sans selection:bg-rose-500/30 selection:text-white overflow-hidden">
+
+      {/* Background Ambience */}
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-900/10 rounded-full blur-[100px]" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-rose-900/10 rounded-full blur-[100px]" />
+      </div>
+
+      <div className="max-w-md mx-auto min-h-screen flex flex-col p-4 relative z-10">
 
         {/* Header */}
-        <header className="py-6 flex items-center justify-center relative">
-          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-rose-500 blur-2xl opacity-20 rounded-full"></div>
-          <h1 className="text-4xl font-black tracking-tighter italic">
-            <span className="text-rose-500">IM</span>POSTOR
+        <header className="py-6 flex flex-col items-center justify-center">
+          <div className="flex items-center gap-2 mb-1">
+            <div className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+            <span className="text-xs font-bold tracking-[0.2em] text-neutral-500 uppercase">Classified</span>
+          </div>
+          <h1 className="text-4xl font-black tracking-tighter italic text-transparent bg-clip-text bg-gradient-to-r from-neutral-100 to-neutral-500">
+            IMPOSTOR
           </h1>
         </header>
 
-        <main className="flex-1 flex flex-col justify-center">
-          {/* Setup Phase */}
+        <main className="flex-1 flex flex-col justify-center w-full">
+
+          {/* --- SETUP PHASE --- */}
           {phase === 'setup' && (
-            <div className="space-y-6">
-              <Card className="bg-neutral-800/50 border-neutral-700 backdrop-blur-sm p-6 space-y-6">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-xl font-bold flex items-center gap-2">
-                    <Users className="w-5 h-5 text-rose-500" />
-                    Players <span className="text-neutral-500 text-sm font-normal">({players.length})</span>
-                  </h2>
+            <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <Card className="bg-neutral-900/50 border-white/5 backdrop-blur-xl p-0 overflow-hidden shadow-2xl shadow-black/50">
+                <div className="p-6 border-b border-white/5 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-lg font-bold text-neutral-200">Agents</h2>
+                    <span className="bg-neutral-800 text-neutral-400 text-xs px-2 py-0.5 rounded-full font-mono">{players.length}</span>
+                  </div>
                   {players.length > 0 && (
-                    <button onClick={resetPlayers} className="text-xs text-neutral-500 hover:text-rose-500 transition-colors uppercase font-bold tracking-wider">
-                      Clear All
+                    <button onClick={resetPlayers} className="text-xs text-neutral-600 hover:text-rose-500 transition-colors uppercase font-bold tracking-wider">
+                      Clear
                     </button>
                   )}
                 </div>
 
-                <div className="space-y-3 max-h-[40vh] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-neutral-600 scrollbar-track-transparent">
+                <div className="max-h-[40vh] overflow-y-auto p-4 space-y-2 scrollbar-thin scrollbar-thumb-neutral-800">
                   {players.length === 0 ? (
-                    <div className="text-center py-8 text-neutral-500 border-2 border-dashed border-neutral-700 rounded-xl">
-                      <p>No players yet.</p>
-                      <p className="text-sm">Add at least 3 to start.</p>
+                    <div className="text-center py-12 flex flex-col items-center justify-center text-neutral-600 border-2 border-dashed border-neutral-800 rounded-xl mx-2">
+                      <Users className="w-8 h-8 mb-2 opacity-50" />
+                      <p className="text-sm font-medium">Recruit agents to begin</p>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 gap-2">
-                      {players.map((player) => (
+                    players.map((player) => {
+                      const theme = PLAYER_COLORS[player.colorIndex]
+                      return (
                         <div
                           key={player.id}
-                          className="group flex items-center justify-between bg-neutral-800 border border-neutral-700 p-3 rounded-lg hover:border-rose-500/50 transition-colors"
+                          className={`group flex items-center justify-between ${theme.bg} ${theme.border} border p-3 rounded-lg relative overflow-hidden transition-all duration-300`}
                         >
-                          <span className="font-medium truncate">{player.name}</span>
+                          <div className="flex items-center gap-3 relative z-10">
+                            <div className="w-8 h-8 rounded-full bg-neutral-900/20 flex items-center justify-center text-xs font-bold ring-1 ring-inset ring-white/10">
+                              {player.name.substring(0, 2).toUpperCase()}
+                            </div>
+                            <span className={`font-bold ${theme.text}`}>{player.name}</span>
+                          </div>
                           <button
                             onClick={() => removePlayer(player.id)}
-                            className="p-1 text-neutral-500 hover:text-rose-500 transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"
+                            className="relative z-10 p-2 text-neutral-500 hover:text-rose-500 hover:bg-rose-500/10 rounded-md transition-colors"
                           >
                             <X className="w-4 h-4" />
                           </button>
                         </div>
-                      ))}
-                    </div>
+                      )
+                    })
                   )}
                 </div>
 
-                <div className="flex gap-2">
-                  <Input
-                    placeholder="Player Name"
-                    value={playerNameInput}
-                    onChange={(e) => setPlayerNameInput(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && addPlayer()}
-                    className="bg-neutral-900 border-neutral-700 focus:ring-rose-500"
-                    maxLength={15}
-                  />
-                  <Button
-                    onClick={addPlayer}
-                    disabled={!playerNameInput.trim()}
-                    className="bg-rose-600 hover:bg-rose-700 text-white"
-                  >
-                    <UserPlus className="w-5 h-5" />
-                  </Button>
+                <div className="p-4 bg-neutral-900/80 border-t border-white/5">
+                  <div className="flex gap-2">
+                    <Input
+                      placeholder="Codename"
+                      value={playerNameInput}
+                      onChange={(e) => setPlayerNameInput(e.target.value)}
+                      onKeyDown={(e) => e.key === 'Enter' && addPlayer()}
+                      className="bg-neutral-950 border-neutral-800 focus:border-rose-500/50 focus:ring-rose-500/20 h-12 text-lg"
+                      maxLength={12}
+                    />
+                    <Button
+                      onClick={addPlayer}
+                      disabled={!playerNameInput.trim()}
+                      className="bg-rose-600 hover:bg-rose-500 text-white h-12 w-12 p-0 rounded-lg shrink-0 shadow-[0_0_20px_rgba(225,29,72,0.3)]"
+                    >
+                      <UserPlus className="w-5 h-5" />
+                    </Button>
+                  </div>
                 </div>
               </Card>
 
               <Button
                 onClick={startGame}
                 disabled={players.length < 3}
-                className="w-full py-8 text-xl font-black italic uppercase tracking-wider bg-gradient-to-r from-rose-600 to-orange-600 hover:from-rose-500 hover:to-orange-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-rose-500/20"
+                className="w-full h-16 text-lg font-black tracking-widest uppercase bg-neutral-100 text-black hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-[0_0_30px_rgba(255,255,255,0.1)] rounded-xl"
               >
-                Start Game
+                Initialize Game
               </Button>
             </div>
           )}
 
-          {/* Card Reveal Phase */}
+          {/* --- REVEAL PHASE (HOLD INTERACTION) --- */}
           {phase === 'card-reveal' && currentPlayer && (
-            <div className="space-y-6">
-              <div className="text-center space-y-1">
-                <p className="text-neutral-500 text-sm uppercase tracking-widest font-bold">
-                  Player {currentPlayerIdx + 1} / {players.length}
-                </p>
-                <h2 className="text-4xl font-black truncate px-4">{currentPlayer.name}</h2>
+            <div className="flex-1 flex flex-col items-center justify-center animate-in fade-in zoom-in-95 duration-500 w-full mb-12">
+
+              <div className="mb-6 text-center space-y-1">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+                    Subject {currentPlayerIdx + 1} / {players.length}
+                  </span>
+                </div>
+                <h2 className="text-4xl font-black text-white tracking-tight">{currentPlayer.name}</h2>
               </div>
 
-              <Card
-                className={`
-                            relative min-h-[400px] flex flex-col items-center justify-center p-8 text-center cursor-pointer transition-all duration-500
-                            ${!cardRevealed ? 'bg-neutral-800 border-neutral-700 hover:border-rose-500/50' : ''}
-                            ${cardRevealed && currentPlayer.isImpostor ? 'bg-rose-950/30 border-rose-900' : ''}
-                            ${cardRevealed && !currentPlayer.isImpostor ? 'bg-emerald-950/30 border-emerald-900' : ''}
-                        `}
-                onClick={() => !cardRevealed && setCardRevealed(true)}
-              >
-                {!cardRevealed ? (
-                  <div className="space-y-6">
-                    <div className="w-20 h-20 rounded-full bg-neutral-700/50 flex items-center justify-center mx-auto animate-pulse">
-                      <Eye className="w-10 h-10 text-neutral-400" />
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold mb-2">Tap to Reveal</p>
-                      <p className="text-neutral-500">Make sure no one else is looking!</p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-8 w-full animate-in fade-in duration-300">
-                    <div>
-                      <p className={`text-sm font-black uppercase tracking-widest mb-2 ${currentPlayer.isImpostor ? 'text-rose-500' : 'text-emerald-500'}`}>
-                        {roleLabel}
-                      </p>
-                      <div className="py-8">
-                        <p className="text-5xl md:text-6xl font-black break-words tracking-tight">
+              <div className="relative w-full max-w-[320px] aspect-[3/4]">
+
+                {/* THE CARD */}
+                <div
+                  className={`
+                                absolute inset-0 rounded-2xl border transition-all duration-300 overflow-hidden select-none
+                                flex flex-col items-center justify-center text-center p-8
+                                ${cardFullyRevealed
+                      ? ((currentPlayer.isImpostor ? 'bg-rose-950/20 border-rose-500/50 shadow-[0_0_50px_rgba(225,29,72,0.2)]' : 'bg-emerald-950/20 border-emerald-500/50 shadow-[0_0_50px_rgba(16,185,129,0.2)]'))
+                      : 'bg-neutral-900 border-neutral-800 shadow-2xl'
+                    }
+                            `}
+                  // Mouse Events for Desktop
+                  onMouseDown={startHolding}
+                  onMouseUp={stopholding}
+                  onMouseLeave={stopholding}
+                  // Touch Events for Mobile
+                  onTouchStart={startHolding}
+                  onTouchEnd={stopholding}
+                >
+                  {/* SCANLINE EFFECT */}
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/5 to-transparent h-[20%] w-full animate-[scan_2s_ease-in-out_infinite] pointer-events-none opacity-20" />
+
+                  {!cardFullyRevealed ? (
+                    <>
+                      <div className={`relative z-10 w-24 h-24 rounded-full border-2 border-dashed ${isHolding ? 'border-rose-500 animate-spin-slow' : 'border-neutral-700'} flex items-center justify-center mb-6 transition-colors duration-300`}>
+                        <Fingerprint className={`w-12 h-12 ${isHolding ? 'text-rose-500' : 'text-neutral-500'} transition-colors duration-300`} />
+                      </div>
+                      <div className="relative z-10 space-y-2">
+                        <p className="text-xl font-bold text-neutral-200">Identify</p>
+                        <p className="text-sm font-medium text-neutral-500 uppercase tracking-widest">Hold to Reveal</p>
+                      </div>
+
+                      {/* PROGRESS RING/BAR */}
+                      {isHolding && (
+                        <div className="absolute bottom-0 left-0 h-1 bg-rose-500 transition-all duration-75 ease-linear" style={{ width: `${revealProgress}%` }} />
+                      )}
+                    </>
+                  ) : (
+                    <div className="animate-in zoom-in-110 duration-200 space-y-8 w-full">
+                      <div className="space-y-2">
+                        <div className={`inline-block px-3 py-1 rounded border ${roleColor.bg} ${roleColor.border}`}>
+                          <span className={`text-xs font-black uppercase tracking-[0.2em] ${roleColor.text}`}>
+                            {roleLabel}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="py-2">
+                        <p className="text-5xl font-black text-white tracking-tighter drop-shadow-2xl">
                           {cardContent}
                         </p>
-                        {currentPlayer.isImpostor && (
-                          <p className="mt-4 text-rose-400/80 text-sm font-medium">
-                            Blend in. Don't let them know.
-                          </p>
-                        )}
                       </div>
+
+                      {currentPlayer.isImpostor ? (
+                        <p className="text-sm text-rose-400 font-medium animate-pulse">
+                          Blend in. Deceive.
+                        </p>
+                      ) : (
+                        <p className="text-sm text-emerald-400 font-medium">
+                          Find the Impostor.
+                        </p>
+                      )}
                     </div>
-                    <Button
-                      onClick={(e) => { e.stopPropagation(); handleCardSeen(); }}
-                      className="w-full bg-neutral-100 text-neutral-900 hover:bg-white font-bold py-6 text-lg"
-                    >
-                      {currentPlayerIdx < players.length - 1 ? 'Next Player' : 'Start Discussion'}
-                    </Button>
-                  </div>
-                )}
-              </Card>
+                  )}
+                </div>
+              </div>
+
+              {/* CONFIRM BUTTON (Only appears after reveal) */}
+              <div className={`mt-8 w-full max-w-[320px] transition-all duration-500 ${cardFullyRevealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}>
+                <Button
+                  onClick={nextPlayer}
+                  className="w-full h-14 bg-neutral-100 text-neutral-950 font-bold hover:bg-white rounded-xl shadow-[0_0_20px_rgba(255,255,255,0.1)]"
+                >
+                  {currentPlayerIdx < players.length - 1 ? 'Clear & Next Agent' : 'Begin Operation'}
+                </Button>
+              </div>
+
             </div>
           )}
 
-          {/* Discussion Phase */}
+          {/* --- DISCUSSION PHASE --- */}
           {phase === 'discussion' && (
-            <div className="space-y-6 text-center">
-              <div className="space-y-2">
-                <h2 className="text-4xl font-black italic text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-orange-500">
-                  DISCUSS!
-                </h2>
-                <p className="text-neutral-400">Who is the impostor?</p>
+            <div className="flex-1 flex flex-col space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
+              <div className="text-center space-y-3">
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-rose-500/10 border border-rose-500/20 mb-4 animate-bounce-slow">
+                  <ShieldAlert className="w-8 h-8 text-rose-500" />
+                </div>
+                <h2 className="text-4xl font-black text-white uppercase tracking-tighter">Debriefing</h2>
+                <p className="text-neutral-400 font-medium">Identify the compromised agent.</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3 w-full">
                 {players.map((player) => (
-                  <div key={player.id} className="bg-neutral-800 border-neutral-700 p-4 rounded-xl flex items-center justify-center font-bold text-lg">
-                    {player.name}
+                  <div key={player.id} className="bg-neutral-900/50 border border-white/5 p-4 rounded-xl flex flex-col items-center justify-center text-center group active:scale-95 transition-all">
+                    <div className="w-10 h-10 rounded-full bg-neutral-800 text-neutral-400 flex items-center justify-center font-bold text-sm mb-2 group-hover:bg-neutral-800 group-hover:text-white transition-colors">
+                      {player.name.substring(0, 2).toUpperCase()}
+                    </div>
+                    <span className="font-bold text-neutral-300 text-sm truncate w-full">{player.name}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-8">
+              <div className="mt-auto pt-8">
                 <Button
                   onClick={revealWinner}
-                  className="w-full py-8 text-xl font-black bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-900/20"
+                  className="w-full h-16 text-lg font-black uppercase tracking-widest bg-rose-600 hover:bg-rose-500 text-white shadow-[0_0_30px_rgba(225,29,72,0.3)] rounded-xl"
                 >
-                  Reveal Impostor
+                  Reveal Traitor
                 </Button>
               </div>
             </div>
           )}
 
-          {/* Revealed Phase */}
+          {/* --- REVEAL PHASE --- */}
           {phase === 'revealed' && impostor && (
-            <div className="space-y-8 text-center">
-              <Card className="bg-neutral-800 border-neutral-700 p-8 space-y-8">
-                <div className="space-y-2">
-                  <p className="text-neutral-500 text-sm uppercase tracking-widest font-bold">The Impostor Was</p>
-                  <p className="text-5xl font-black text-rose-500">{impostor.name}</p>
-                </div>
+            <div className="flex-1 flex flex-col items-center justify-center animate-in zoom-in-95 duration-500 space-y-8 text-center pb-8">
 
-                <div className="grid grid-cols-2 gap-8 border-t border-neutral-700 pt-8">
-                  <div>
-                    <p className="text-neutral-500 text-xs uppercase tracking-widest font-bold mb-1">Crewmate Word</p>
-                    <p className="text-2xl font-bold text-emerald-400">{currentWord}</p>
+              <div className="space-y-2">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-neutral-500">Compromised Agent</p>
+                <div className="relative inline-block">
+                  <div className="absolute -inset-4 bg-rose-500/20 blur-xl rounded-full" />
+                  <p className="relative text-6xl font-black text-white">{impostor.name}</p>
+                </div>
+              </div>
+
+              <Card className="w-full bg-neutral-900/50 border-white/5 p-6 backdrop-blur-md">
+                <div className="grid grid-cols-2 gap-8 divide-x divide-white/10">
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-500/70">Secure Word</p>
+                    <p className="text-2xl font-black text-emerald-400">{currentWord}</p>
                   </div>
-                  <div>
-                    <p className="text-neutral-500 text-xs uppercase tracking-widest font-bold mb-1">Impostor Hint</p>
-                    <p className="text-2xl font-bold text-rose-400">{currentHint}</p>
+                  <div className="space-y-1">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-rose-500/70">Fake Hint</p>
+                    <p className="text-2xl font-black text-rose-400">{currentHint}</p>
                   </div>
                 </div>
               </Card>
 
-              <div className="grid grid-cols-2 gap-4">
-                <Button onClick={playAgain} className="py-6 font-bold bg-neutral-100 text-neutral-900 hover:bg-white text-lg">
-                  <RotateCcw className="w-5 h-5 mr-2" />
-                  Same Players
+              <div className="grid grid-cols-2 gap-3 w-full mt-auto">
+                <Button onClick={playAgain} className="h-14 font-bold bg-neutral-100 text-neutral-950 hover:bg-white rounded-xl">
+                  <RotateCcw className="w-4 h-4 mr-2" />
+                  Replay
                 </Button>
-                <Button onClick={newGame} variant="outline" className="py-6 font-bold border-neutral-700 hover:bg-neutral-800 text-lg">
-                  <Users className="w-5 h-5 mr-2" />
-                  New Game
+                <Button onClick={newGame} variant="outline" className="h-14 font-bold border-neutral-800 bg-transparent hover:bg-neutral-900 text-neutral-300 rounded-xl">
+                  <Users className="w-4 h-4 mr-2" />
+                  New Team
                 </Button>
               </div>
             </div>
           )}
+
         </main>
       </div>
+
+      <style jsx global>{`
+        @keyframes scan {
+          0%, 100% { transform: translateY(-100%); }
+          50% { transform: translateY(100%); }
+        }
+        @keyframes spin-slow {
+          to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 3s linear infinite;
+        }
+      `}</style>
     </div>
   )
 }
