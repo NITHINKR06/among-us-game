@@ -117,6 +117,7 @@ export default function ImpostorGame() {
   const [revealProgress, setRevealProgress] = useState(0)
   const holdIntervalRef = useRef<NodeJS.Timeout | null>(null)
   const [cardFullyRevealed, setCardFullyRevealed] = useState(false)
+  const [hasSeenCard, setHasSeenCard] = useState(false)
 
   const [usedWords, setUsedWords] = useState<Set<string>>(new Set())
 
@@ -191,7 +192,8 @@ export default function ImpostorGame() {
     setCurrentWord(wordData.word)
     setCurrentHint(wordData.hint)
     setCurrentPlayerIdx(0)
-    setCardFullyRevealed(false) // Reset
+    setCardFullyRevealed(false)
+    setHasSeenCard(false)
     setRevealProgress(0)
     setPhase('card-reveal')
   }
@@ -200,6 +202,7 @@ export default function ImpostorGame() {
     if (currentPlayerIdx < players.length - 1) {
       setCurrentPlayerIdx(currentPlayerIdx + 1)
       setCardFullyRevealed(false)
+      setHasSeenCard(false)
       setRevealProgress(0)
     } else {
       setPhase('discussion')
@@ -213,6 +216,7 @@ export default function ImpostorGame() {
   const playAgain = () => {
     setCurrentPlayerIdx(0)
     setCardFullyRevealed(false)
+    setHasSeenCard(false)
     setRevealProgress(0)
     startGame()
   }
@@ -233,17 +237,19 @@ export default function ImpostorGame() {
   // --- Hold Interaction Logic ---
 
   const startHolding = () => {
-    if (cardFullyRevealed) return
     setIsHolding(true)
 
-    // Fast reveal (approx 1s)
+    // Fast reveal (approx 0.8s)
     let progress = 0
     holdIntervalRef.current = setInterval(() => {
-      progress += 5 // Adjust speed here
+      progress += 4 // Adjust speed here
       setRevealProgress(progress)
       if (progress >= 100) {
         setCardFullyRevealed(true)
-        stopholding()
+        setHasSeenCard(true)
+        // Don't stop holding here, keep showing as long as user holds.
+        if (holdIntervalRef.current) clearInterval(holdIntervalRef.current)
+        holdIntervalRef.current = null
       }
     }, 16) // 60fps
   }
@@ -254,8 +260,9 @@ export default function ImpostorGame() {
       clearInterval(holdIntervalRef.current)
       holdIntervalRef.current = null
     }
-    // If released before 100%, reset immediately (security feature)
-    setRevealProgress((prev) => prev >= 100 ? 100 : 0)
+    // RESET REVEAL ON RELEASE (Security Feature)
+    setCardFullyRevealed(false)
+    setRevealProgress(0)
   }
 
   const currentPlayer = players[currentPlayerIdx]
@@ -344,7 +351,7 @@ export default function ImpostorGame() {
                       value={playerNameInput}
                       onChange={(e) => setPlayerNameInput(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && addPlayer()}
-                      className="bg-neutral-950 border-neutral-800 focus:border-rose-500/50 focus:ring-rose-500/20 h-12 text-lg"
+                      className="bg-neutral-950 border-neutral-800 text-white placeholder:text-neutral-600 focus:border-rose-500/50 focus:ring-rose-500/20 h-12 text-lg"
                       maxLength={12}
                     />
                     <Button
@@ -387,20 +394,22 @@ export default function ImpostorGame() {
                 {/* THE CARD */}
                 <div
                   className={`
-                                absolute inset-0 rounded-2xl border transition-all duration-300 overflow-hidden select-none
+                                absolute inset-0 rounded-2xl border transition-all duration-300 overflow-hidden select-none touch-none
                                 flex flex-col items-center justify-center text-center p-8
                                 ${cardFullyRevealed
                       ? ((currentPlayer.isImpostor ? 'bg-rose-950/20 border-rose-500/50 shadow-[0_0_50px_rgba(225,29,72,0.2)]' : 'bg-emerald-950/20 border-emerald-500/50 shadow-[0_0_50px_rgba(16,185,129,0.2)]'))
                       : 'bg-neutral-900 border-neutral-800 shadow-2xl'
                     }
                             `}
-                  // Mouse Events for Desktop
+                  // Mouse Events
                   onMouseDown={startHolding}
                   onMouseUp={stopholding}
                   onMouseLeave={stopholding}
-                  // Touch Events for Mobile
+                  // Touch Events
                   onTouchStart={startHolding}
                   onTouchEnd={stopholding}
+                  // Prevent context menu
+                  onContextMenu={(e) => e.preventDefault()}
                 >
                   {/* SCANLINE EFFECT */}
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/5 to-transparent h-[20%] w-full animate-[scan_2s_ease-in-out_infinite] pointer-events-none opacity-20" />
@@ -421,7 +430,7 @@ export default function ImpostorGame() {
                       )}
                     </>
                   ) : (
-                    <div className="animate-in zoom-in-110 duration-200 space-y-8 w-full">
+                    <div className="animate-in zoom-in-110 duration-200 space-y-8 w-full select-none">
                       <div className="space-y-2">
                         <div className={`inline-block px-3 py-1 rounded border ${roleColor.bg} ${roleColor.border}`}>
                           <span className={`text-xs font-black uppercase tracking-[0.2em] ${roleColor.text}`}>
@@ -431,7 +440,7 @@ export default function ImpostorGame() {
                       </div>
 
                       <div className="py-2">
-                        <p className="text-5xl font-black text-white tracking-tighter drop-shadow-2xl">
+                        <p className="text-5xl font-black text-white tracking-tighter drop-shadow-2xl selection:bg-transparent">
                           {cardContent}
                         </p>
                       </div>
@@ -445,13 +454,17 @@ export default function ImpostorGame() {
                           Find the Impostor.
                         </p>
                       )}
+
+                      <p className="absolute bottom-8 text-[10px] text-neutral-500 uppercase tracking-widest animate-pulse">
+                        Release to Hide
+                      </p>
                     </div>
                   )}
                 </div>
               </div>
 
-              {/* CONFIRM BUTTON (Only appears after reveal) */}
-              <div className={`mt-8 w-full max-w-[320px] transition-all duration-500 ${cardFullyRevealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}>
+              {/* CONFIRM BUTTON (Only appears after reveal was successful at least once) */}
+              <div className={`mt-8 w-full max-w-[320px] transition-all duration-500 ${hasSeenCard ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}>
                 <Button
                   onClick={nextPlayer}
                   className="w-full h-14 bg-neutral-100 text-neutral-950 font-bold hover:bg-white rounded-xl shadow-[0_0_20px_rgba(255,255,255,0.1)]"
