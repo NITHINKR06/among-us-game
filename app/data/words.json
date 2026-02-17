@@ -393,6 +393,1644 @@
                 "word": "Blanket",
                 "hint": "Cozy"
             }
+        ],
+        "Food & Drink": [
+            {
+                "word": "Pizza",
+                "hint": "Slice"
+            },
+            {
+                "word": "Burger",
+                "hint": "Bun"
+            },
+            {
+                "word": "Sandwich",
+                "hint": "Bread"
+            },
+            {
+                "word": "Pasta",
+                "hint": "Noodles"
+            },
+            {
+                "word": "Rice",
+                "hint": "Grains"
+            },
+            {
+                "word": "Fried Rice",
+                "hint": "Wok"
+            },
+            {
+                "word": "Biryani",
+                "hint": "Spices"
+            },
+            {
+                "word": "Noodles",
+                "hint": "Slurp"
+            },
+            {
+                "word": "Soup",
+                "hint": "Bowl"
+            },
+            {
+                "word": "Salad",
+                "hint": "Fresh"
+            },
+            {
+                "word": "Steak",
+                "hint": "Grill"
+            },
+            {
+                "word": "Chicken",
+                "hint": "Poultry"
+            },
+            {
+                "word": "Fish",
+                "hint": "Sea"
+            },
+            {
+                "word": "Egg",
+                "hint": "Shell"
+            },
+            {
+                "word": "Omelette",
+                "hint": "Fold"
+            },
+            {
+                "word": "Pancake",
+                "hint": "Syrup"
+            },
+            {
+                "word": "Waffle",
+                "hint": "Grid"
+            },
+            {
+                "word": "French Fries",
+                "hint": "Crispy"
+            },
+            {
+                "word": "Hot Dog",
+                "hint": "Sausage"
+            },
+            {
+                "word": "Taco",
+                "hint": "Shell"
+            },
+            {
+                "word": "Burrito",
+                "hint": "Wrap"
+            },
+            {
+                "word": "Sushi",
+                "hint": "Roll"
+            },
+            {
+                "word": "Dumplings",
+                "hint": "Steam"
+            },
+            {
+                "word": "Spring Roll",
+                "hint": "Crunch"
+            },
+            {
+                "word": "Curry",
+                "hint": "Gravy"
+            },
+            {
+                "word": "Dal",
+                "hint": "Lentils"
+            },
+            {
+                "word": "Chapati",
+                "hint": "Flatbread"
+            },
+            {
+                "word": "Butter",
+                "hint": "Spread"
+            },
+            {
+                "word": "Cheese",
+                "hint": "Melt"
+            },
+            {
+                "word": "Yogurt",
+                "hint": "Probiotic"
+            },
+            {
+                "word": "Milk",
+                "hint": "Dairy"
+            },
+            {
+                "word": "Ice Cream",
+                "hint": "Cold"
+            },
+            {
+                "word": "Chocolate",
+                "hint": "Sweet"
+            },
+            {
+                "word": "Cake",
+                "hint": "Birthday"
+            },
+            {
+                "word": "Cupcake",
+                "hint": "Frosting"
+            },
+            {
+                "word": "Donut",
+                "hint": "Hole"
+            },
+            {
+                "word": "Cookie",
+                "hint": "Crunch"
+            },
+            {
+                "word": "Brownie",
+                "hint": "Fudge"
+            },
+            {
+                "word": "Candy",
+                "hint": "Sugar"
+            },
+            {
+                "word": "Popcorn",
+                "hint": "Movie"
+            },
+            {
+                "word": "Chips",
+                "hint": "Snack"
+            },
+            {
+                "word": "Peanuts",
+                "hint": "Shell"
+            },
+            {
+                "word": "Almonds",
+                "hint": "Nut"
+            },
+            {
+                "word": "Apple",
+                "hint": "Fruit"
+            },
+            {
+                "word": "Banana",
+                "hint": "Peel"
+            },
+            {
+                "word": "Orange",
+                "hint": "Citrus"
+            },
+            {
+                "word": "Mango",
+                "hint": "Tropical"
+            },
+            {
+                "word": "Grapes",
+                "hint": "Cluster"
+            },
+            {
+                "word": "Strawberry",
+                "hint": "Seeds"
+            },
+            {
+                "word": "Watermelon",
+                "hint": "Summer"
+            },
+            {
+                "word": "Pineapple",
+                "hint": "Spiky"
+            },
+            {
+                "word": "Lemon",
+                "hint": "Sour"
+            },
+            {
+                "word": "Carrot",
+                "hint": "Orange"
+            },
+            {
+                "word": "Potato",
+                "hint": "Starch"
+            },
+            {
+                "word": "Tomato",
+                "hint": "Red"
+            },
+            {
+                "word": "Onion",
+                "hint": "Tears"
+            },
+            {
+                "word": "Garlic",
+                "hint": "Clove"
+            },
+            {
+                "word": "Spinach",
+                "hint": "Leafy"
+            },
+            {
+                "word": "Corn",
+                "hint": "Cob"
+            },
+            {
+                "word": "Burger Meal",
+                "hint": "Combo"
+            },
+            {
+                "word": "Tea",
+                "hint": "Brew"
+            },
+            {
+                "word": "Coffee",
+                "hint": "Caffeine"
+            },
+            {
+                "word": "Espresso",
+                "hint": "Strong"
+            },
+            {
+                "word": "Latte",
+                "hint": "Milk"
+            },
+            {
+                "word": "Cappuccino",
+                "hint": "Foam"
+            },
+            {
+                "word": "Hot Chocolate",
+                "hint": "Cocoa"
+            },
+            {
+                "word": "Juice",
+                "hint": "Fresh"
+            },
+            {
+                "word": "Orange Juice",
+                "hint": "Vitamin C"
+            },
+            {
+                "word": "Smoothie",
+                "hint": "Blend"
+            },
+            {
+                "word": "Milkshake",
+                "hint": "Thick"
+            },
+            {
+                "word": "Soda",
+                "hint": "Fizz"
+            },
+            {
+                "word": "Cola",
+                "hint": "Carbonated"
+            },
+            {
+                "word": "Energy Drink",
+                "hint": "Boost"
+            },
+            {
+                "word": "Water",
+                "hint": "Hydrate"
+            },
+            {
+                "word": "Mineral Water",
+                "hint": "Sparkling"
+            },
+            {
+                "word": "Mocktail",
+                "hint": "Nonalcoholic"
+            },
+            {
+                "word": "Cocktail",
+                "hint": "Alcohol"
+            },
+            {
+                "word": "Beer",
+                "hint": "Brewed"
+            },
+            {
+                "word": "Wine",
+                "hint": "Grapes"
+            }
+        ],
+        "Animals": [
+            {
+                "word": "Lion",
+                "hint": "King"
+            },
+            {
+                "word": "Tiger",
+                "hint": "Stripes"
+            },
+            {
+                "word": "Elephant",
+                "hint": "Trunk"
+            },
+            {
+                "word": "Giraffe",
+                "hint": "Tall"
+            },
+            {
+                "word": "Zebra",
+                "hint": "BlackWhite"
+            },
+            {
+                "word": "Monkey",
+                "hint": "Banana"
+            },
+            {
+                "word": "Gorilla",
+                "hint": "Strong"
+            },
+            {
+                "word": "Bear",
+                "hint": "Hibernate"
+            },
+            {
+                "word": "Panda",
+                "hint": "Bamboo"
+            },
+            {
+                "word": "Kangaroo",
+                "hint": "Pouch"
+            },
+            {
+                "word": "Koala",
+                "hint": "Eucalyptus"
+            },
+            {
+                "word": "Horse",
+                "hint": "Ride"
+            },
+            {
+                "word": "Donkey",
+                "hint": "Stubborn"
+            },
+            {
+                "word": "Cow",
+                "hint": "Milk"
+            },
+            {
+                "word": "Buffalo",
+                "hint": "Horns"
+            },
+            {
+                "word": "Goat",
+                "hint": "Bleat"
+            },
+            {
+                "word": "Sheep",
+                "hint": "Wool"
+            },
+            {
+                "word": "Pig",
+                "hint": "Mud"
+            },
+            {
+                "word": "Dog",
+                "hint": "Loyal"
+            },
+            {
+                "word": "Cat",
+                "hint": "Meow"
+            },
+            {
+                "word": "Rabbit",
+                "hint": "Carrot"
+            },
+            {
+                "word": "Hamster",
+                "hint": "Wheel"
+            },
+            {
+                "word": "Squirrel",
+                "hint": "Nuts"
+            },
+            {
+                "word": "Deer",
+                "hint": "Antlers"
+            },
+            {
+                "word": "Fox",
+                "hint": "Cunning"
+            },
+            {
+                "word": "Wolf",
+                "hint": "Pack"
+            },
+            {
+                "word": "Hyena",
+                "hint": "Laugh"
+            },
+            {
+                "word": "Cheetah",
+                "hint": "Fast"
+            },
+            {
+                "word": "Leopard",
+                "hint": "Spots"
+            },
+            {
+                "word": "Rhinoceros",
+                "hint": "Horn"
+            },
+            {
+                "word": "Hippopotamus",
+                "hint": "River"
+            },
+            {
+                "word": "Crocodile",
+                "hint": "Swamp"
+            },
+            {
+                "word": "Alligator",
+                "hint": "Teeth"
+            },
+            {
+                "word": "Snake",
+                "hint": "Slither"
+            },
+            {
+                "word": "Lizard",
+                "hint": "Scales"
+            },
+            {
+                "word": "Turtle",
+                "hint": "Shell"
+            },
+            {
+                "word": "Frog",
+                "hint": "Jump"
+            },
+            {
+                "word": "Shark",
+                "hint": "Fins"
+            },
+            {
+                "word": "Whale",
+                "hint": "Ocean"
+            },
+            {
+                "word": "Dolphin",
+                "hint": "Smart"
+            },
+            {
+                "word": "Octopus",
+                "hint": "Tentacles"
+            },
+            {
+                "word": "Crab",
+                "hint": "Sideways"
+            },
+            {
+                "word": "Penguin",
+                "hint": "Ice"
+            },
+            {
+                "word": "Eagle",
+                "hint": "Sky"
+            },
+            {
+                "word": "Owl",
+                "hint": "Night"
+            },
+            {
+                "word": "Parrot",
+                "hint": "Talk"
+            },
+            {
+                "word": "Peacock",
+                "hint": "Feathers"
+            },
+            {
+                "word": "Crow",
+                "hint": "Caw"
+            },
+            {
+                "word": "Swan",
+                "hint": "Grace"
+            },
+            {
+                "word": "Bat",
+                "hint": "Echo"
+            },
+            {
+                "word": "Camel",
+                "hint": "Desert"
+            },
+            {
+                "word": "Ant",
+                "hint": "Colony"
+            },
+            {
+                "word": "Bee",
+                "hint": "Honey"
+            },
+            {
+                "word": "Butterfly",
+                "hint": "Wings"
+            },
+            {
+                "word": "Mosquito",
+                "hint": "Bite"
+            },
+            {
+                "word": "Spider",
+                "hint": "Web"
+            },
+            {
+                "word": "Scorpion",
+                "hint": "Sting"
+            },
+            {
+                "word": "Chameleon",
+                "hint": "Color"
+            },
+            {
+                "word": "Seahorse",
+                "hint": "Tiny"
+            },
+            {
+                "word": "Starfish",
+                "hint": "Arms"
+            }
+        ],
+        "Entertainment & Tech": [
+            {
+                "word": "Smartphone",
+                "hint": "Touchscreen"
+            },
+            {
+                "word": "Laptop",
+                "hint": "Portable"
+            },
+            {
+                "word": "Desktop Computer",
+                "hint": "Monitor"
+            },
+            {
+                "word": "Tablet",
+                "hint": "Swipe"
+            },
+            {
+                "word": "Smartwatch",
+                "hint": "Wrist"
+            },
+            {
+                "word": "Television",
+                "hint": "Channel"
+            },
+            {
+                "word": "Remote Control",
+                "hint": "Buttons"
+            },
+            {
+                "word": "Headphones",
+                "hint": "Audio"
+            },
+            {
+                "word": "Earbuds",
+                "hint": "Wireless"
+            },
+            {
+                "word": "Speaker",
+                "hint": "Sound"
+            },
+            {
+                "word": "Microphone",
+                "hint": "Voice"
+            },
+            {
+                "word": "Camera",
+                "hint": "Photo"
+            },
+            {
+                "word": "Webcam",
+                "hint": "VideoCall"
+            },
+            {
+                "word": "Keyboard",
+                "hint": "Typing"
+            },
+            {
+                "word": "Mouse",
+                "hint": "Cursor"
+            },
+            {
+                "word": "Printer",
+                "hint": "Paper"
+            },
+            {
+                "word": "Scanner",
+                "hint": "Copy"
+            },
+            {
+                "word": "Router",
+                "hint": "WiFi"
+            },
+            {
+                "word": "Modem",
+                "hint": "Internet"
+            },
+            {
+                "word": "USB Drive",
+                "hint": "Storage"
+            },
+            {
+                "word": "Hard Drive",
+                "hint": "Data"
+            },
+            {
+                "word": "Power Bank",
+                "hint": "Battery"
+            },
+            {
+                "word": "Charger",
+                "hint": "Cable"
+            },
+            {
+                "word": "Drone",
+                "hint": "Fly"
+            },
+            {
+                "word": "VR Headset",
+                "hint": "Virtual"
+            },
+            {
+                "word": "Gaming Console",
+                "hint": "Controller"
+            },
+            {
+                "word": "Game Controller",
+                "hint": "Buttons"
+            },
+            {
+                "word": "Joystick",
+                "hint": "Arcade"
+            },
+            {
+                "word": "Projector",
+                "hint": "Screen"
+            },
+            {
+                "word": "Smart TV",
+                "hint": "Streaming"
+            },
+            {
+                "word": "Netflix",
+                "hint": "Series"
+            },
+            {
+                "word": "YouTube",
+                "hint": "Videos"
+            },
+            {
+                "word": "Spotify",
+                "hint": "Music"
+            },
+            {
+                "word": "Instagram",
+                "hint": "Photos"
+            },
+            {
+                "word": "Twitter",
+                "hint": "Tweets"
+            },
+            {
+                "word": "Facebook",
+                "hint": "Friends"
+            },
+            {
+                "word": "WhatsApp",
+                "hint": "Chat"
+            },
+            {
+                "word": "Telegram",
+                "hint": "Message"
+            },
+            {
+                "word": "Zoom",
+                "hint": "Meeting"
+            },
+            {
+                "word": "Email",
+                "hint": "Inbox"
+            },
+            {
+                "word": "Podcast",
+                "hint": "Episode"
+            },
+            {
+                "word": "Movie",
+                "hint": "Cinema"
+            },
+            {
+                "word": "Theater",
+                "hint": "Stage"
+            },
+            {
+                "word": "Concert",
+                "hint": "Live"
+            },
+            {
+                "word": "Guitar",
+                "hint": "Strings"
+            },
+            {
+                "word": "Piano",
+                "hint": "Keys"
+            },
+            {
+                "word": "Drums",
+                "hint": "Beat"
+            },
+            {
+                "word": "Headset",
+                "hint": "Gaming"
+            },
+            {
+                "word": "Graphics Card",
+                "hint": "GPU"
+            },
+            {
+                "word": "Processor",
+                "hint": "CPU"
+            },
+            {
+                "word": "Cloud Storage",
+                "hint": "Online"
+            },
+            {
+                "word": "Bluetooth",
+                "hint": "Wireless"
+            },
+            {
+                "word": "QR Code",
+                "hint": "Scan"
+            },
+            {
+                "word": "Password",
+                "hint": "Secure"
+            },
+            {
+                "word": "Fingerprint Scanner",
+                "hint": "Unlock"
+            },
+            {
+                "word": "AI Assistant",
+                "hint": "Voice"
+            },
+            {
+                "word": "Smart Home",
+                "hint": "Automation"
+            },
+            {
+                "word": "E-Book",
+                "hint": "Digital"
+            },
+            {
+                "word": "Streaming",
+                "hint": "Live"
+            }
+        ],
+        "Tricky & Similar (Very Hard)": [
+            {
+                "word": "Ocean",
+                "hint": "Wave"
+            },
+            {
+                "word": "Sea",
+                "hint": "Salty"
+            },
+            {
+                "word": "River",
+                "hint": "Flow"
+            },
+            {
+                "word": "Lake",
+                "hint": "Still"
+            },
+            {
+                "word": "Mountain",
+                "hint": "Peak"
+            },
+            {
+                "word": "Hill",
+                "hint": "Small"
+            },
+            {
+                "word": "Cup",
+                "hint": "Handle"
+            },
+            {
+                "word": "Mug",
+                "hint": "Coffee"
+            },
+            {
+                "word": "Sofa",
+                "hint": "LivingRoom"
+            },
+            {
+                "word": "Couch",
+                "hint": "Lounge"
+            },
+            {
+                "word": "Watch",
+                "hint": "Wrist"
+            },
+            {
+                "word": "Clock",
+                "hint": "Wall"
+            },
+            {
+                "word": "Laptop",
+                "hint": "Portable"
+            },
+            {
+                "word": "Tablet",
+                "hint": "Touch"
+            },
+            {
+                "word": "Phone",
+                "hint": "Call"
+            },
+            {
+                "word": "Telephone",
+                "hint": "Landline"
+            },
+            {
+                "word": "Shirt",
+                "hint": "Collar"
+            },
+            {
+                "word": "T-Shirt",
+                "hint": "Casual"
+            },
+            {
+                "word": "Pants",
+                "hint": "Formal"
+            },
+            {
+                "word": "Jeans",
+                "hint": "Denim"
+            },
+            {
+                "word": "Shoes",
+                "hint": "Laces"
+            },
+            {
+                "word": "Sneakers",
+                "hint": "Sport"
+            },
+            {
+                "word": "Cake",
+                "hint": "Slice"
+            },
+            {
+                "word": "Bread",
+                "hint": "Loaf"
+            },
+            {
+                "word": "Jam",
+                "hint": "Spread"
+            },
+            {
+                "word": "Jelly",
+                "hint": "Wobble"
+            },
+            {
+                "word": "Ice Cream",
+                "hint": "Scoop"
+            },
+            {
+                "word": "Gelato",
+                "hint": "Italian"
+            },
+            {
+                "word": "Burger",
+                "hint": "Bun"
+            },
+            {
+                "word": "Sandwich",
+                "hint": "Layers"
+            },
+            {
+                "word": "Knife",
+                "hint": "Cut"
+            },
+            {
+                "word": "Dagger",
+                "hint": "Stab"
+            },
+            {
+                "word": "Lion",
+                "hint": "Mane"
+            },
+            {
+                "word": "Tiger",
+                "hint": "Stripes"
+            },
+            {
+                "word": "Crocodile",
+                "hint": "Swamp"
+            },
+            {
+                "word": "Alligator",
+                "hint": "Freshwater"
+            },
+            {
+                "word": "Rabbit",
+                "hint": "Hop"
+            },
+            {
+                "word": "Hare",
+                "hint": "Fast"
+            },
+            {
+                "word": "Bee",
+                "hint": "Honey"
+            },
+            {
+                "word": "Wasp",
+                "hint": "Sting"
+            },
+            {
+                "word": "Movie",
+                "hint": "Cinema"
+            },
+            {
+                "word": "Series",
+                "hint": "Episodes"
+            },
+            {
+                "word": "Guitar",
+                "hint": "Strings"
+            },
+            {
+                "word": "Ukulele",
+                "hint": "FourStrings"
+            },
+            {
+                "word": "Drums",
+                "hint": "Beat"
+            },
+            {
+                "word": "Bongo",
+                "hint": "Pair"
+            },
+            {
+                "word": "Car",
+                "hint": "Engine"
+            },
+            {
+                "word": "Truck",
+                "hint": "Cargo"
+            },
+            {
+                "word": "Bike",
+                "hint": "Pedal"
+            },
+            {
+                "word": "Motorcycle",
+                "hint": "Throttle"
+            },
+            {
+                "word": "Airport",
+                "hint": "Flight"
+            },
+            {
+                "word": "Station",
+                "hint": "Platform"
+            },
+            {
+                "word": "Hospital",
+                "hint": "Emergency"
+            },
+            {
+                "word": "Clinic",
+                "hint": "Appointment"
+            },
+            {
+                "word": "Teacher",
+                "hint": "Classroom"
+            },
+            {
+                "word": "Professor",
+                "hint": "University"
+            },
+            {
+                "word": "Boss",
+                "hint": "Manager"
+            },
+            {
+                "word": "Leader",
+                "hint": "Guide"
+            }
+        ],
+        "Hard Difficulty": [
+            {
+                "word": "Compass",
+                "hint": "Direction"
+            },
+            {
+                "word": "Thermometer",
+                "hint": "Temperature"
+            },
+            {
+                "word": "Binoculars",
+                "hint": "Zoom"
+            },
+            {
+                "word": "Blueprint",
+                "hint": "Design"
+            },
+            {
+                "word": "Receipt",
+                "hint": "Proof"
+            },
+            {
+                "word": "Password",
+                "hint": "Access"
+            },
+            {
+                "word": "Shadow",
+                "hint": "Light"
+            },
+            {
+                "word": "Echo",
+                "hint": "Sound"
+            },
+            {
+                "word": "Gravity",
+                "hint": "Pull"
+            },
+            {
+                "word": "Magnet",
+                "hint": "Attract"
+            },
+            {
+                "word": "Puzzle",
+                "hint": "Pieces"
+            },
+            {
+                "word": "Labyrinth",
+                "hint": "Maze"
+            },
+            {
+                "word": "Camouflage",
+                "hint": "Blend"
+            },
+            {
+                "word": "Barcode",
+                "hint": "Scan"
+            },
+            {
+                "word": "Algorithm",
+                "hint": "Steps"
+            },
+            {
+                "word": "Firewall",
+                "hint": "Protect"
+            },
+            {
+                "word": "Satellite",
+                "hint": "Orbit"
+            },
+            {
+                "word": "Voltage",
+                "hint": "Electric"
+            },
+            {
+                "word": "Pixel",
+                "hint": "Image"
+            },
+            {
+                "word": "Hologram",
+                "hint": "Projection"
+            },
+            {
+                "word": "Mirage",
+                "hint": "Illusion"
+            },
+            {
+                "word": "Compass",
+                "hint": "North"
+            },
+            {
+                "word": "Whistle",
+                "hint": "Blow"
+            },
+            {
+                "word": "Anchor",
+                "hint": "Ship"
+            },
+            {
+                "word": "Detour",
+                "hint": "Alternate"
+            },
+            {
+                "word": "Blueprint",
+                "hint": "Plan"
+            },
+            {
+                "word": "Time Zone",
+                "hint": "Clock"
+            },
+            {
+                "word": "Currency",
+                "hint": "Exchange"
+            },
+            {
+                "word": "Diploma",
+                "hint": "Graduate"
+            },
+            {
+                "word": "Vaccine",
+                "hint": "Immunity"
+            },
+            {
+                "word": "Oxygen",
+                "hint": "Breathe"
+            },
+            {
+                "word": "Chameleon",
+                "hint": "Adapt"
+            },
+            {
+                "word": "Glacier",
+                "hint": "Ice"
+            },
+            {
+                "word": "Volcano",
+                "hint": "Eruption"
+            },
+            {
+                "word": "Tornado",
+                "hint": "Twist"
+            },
+            {
+                "word": "Orbit",
+                "hint": "Circle"
+            },
+            {
+                "word": "Spectrum",
+                "hint": "Colors"
+            },
+            {
+                "word": "Mutation",
+                "hint": "Change"
+            },
+            {
+                "word": "Refraction",
+                "hint": "Bend"
+            },
+            {
+                "word": "Encryption",
+                "hint": "Secure"
+            },
+            {
+                "word": "Prototype",
+                "hint": "Model"
+            },
+            {
+                "word": "Compass Rose",
+                "hint": "Map"
+            },
+            {
+                "word": "Decibel",
+                "hint": "Loud"
+            },
+            {
+                "word": "Altitude",
+                "hint": "Height"
+            },
+            {
+                "word": "Barcode",
+                "hint": "Lines"
+            },
+            {
+                "word": "Blueprint",
+                "hint": "Architecture"
+            },
+            {
+                "word": "Quantum",
+                "hint": "Physics"
+            },
+            {
+                "word": "Paradox",
+                "hint": "Contradiction"
+            },
+            {
+                "word": "Gravity",
+                "hint": "Force"
+            },
+            {
+                "word": "Pulse",
+                "hint": "Heartbeat"
+            }
+        ],
+        "Funny & Chaotic": [
+            {
+                "word": "Banana",
+                "hint": "Slip"
+            },
+            {
+                "word": "Pickle",
+                "hint": "Sour"
+            },
+            {
+                "word": "Unicorn",
+                "hint": "Horn"
+            },
+            {
+                "word": "Zombie",
+                "hint": "Brains"
+            },
+            {
+                "word": "Alien",
+                "hint": "UFO"
+            },
+            {
+                "word": "Clown",
+                "hint": "Circus"
+            },
+            {
+                "word": "Meme",
+                "hint": "Internet"
+            },
+            {
+                "word": "Toilet Paper",
+                "hint": "Roll"
+            },
+            {
+                "word": "Chicken Nugget",
+                "hint": "Dip"
+            },
+            {
+                "word": "Burrito",
+                "hint": "Wrap"
+            },
+            {
+                "word": "Mustache",
+                "hint": "Twirl"
+            },
+            {
+                "word": "Bald",
+                "hint": "Shiny"
+            },
+            {
+                "word": "Grandma",
+                "hint": "Cookies"
+            },
+            {
+                "word": "Grandpa",
+                "hint": "Stories"
+            },
+            {
+                "word": "Cactus",
+                "hint": "Spiky"
+            },
+            {
+                "word": "Pajamas",
+                "hint": "Sleep"
+            },
+            {
+                "word": "Socks",
+                "hint": "Lost"
+            },
+            {
+                "word": "Glitter",
+                "hint": "Mess"
+            },
+            {
+                "word": "Bubble Wrap",
+                "hint": "Pop"
+            },
+            {
+                "word": "Duck",
+                "hint": "Quack"
+            },
+            {
+                "word": "Goose",
+                "hint": "Honk"
+            },
+            {
+                "word": "Monkey",
+                "hint": "Banana"
+            },
+            {
+                "word": "Drama",
+                "hint": "Extra"
+            },
+            {
+                "word": "Selfie",
+                "hint": "Pose"
+            },
+            {
+                "word": "WiFi",
+                "hint": "Password"
+            },
+            {
+                "word": "Hangover",
+                "hint": "Headache"
+            },
+            {
+                "word": "Burp",
+                "hint": "ExcuseMe"
+            },
+            {
+                "word": "Fart",
+                "hint": "Silent"
+            },
+            {
+                "word": "Ketchup",
+                "hint": "Red"
+            },
+            {
+                "word": "Mayonnaise",
+                "hint": "White"
+            },
+            {
+                "word": "Popcorn",
+                "hint": "Crunch"
+            },
+            {
+                "word": "TikTok",
+                "hint": "Short"
+            },
+            {
+                "word": "Ninja",
+                "hint": "Stealth"
+            },
+            {
+                "word": "Pirate",
+                "hint": "Arrr"
+            },
+            {
+                "word": "Mermaid",
+                "hint": "Tail"
+            },
+            {
+                "word": "Vampire",
+                "hint": "Fangs"
+            },
+            {
+                "word": "Werewolf",
+                "hint": "FullMoon"
+            },
+            {
+                "word": "Sneeze",
+                "hint": "BlessYou"
+            },
+            {
+                "word": "Yawn",
+                "hint": "Sleepy"
+            },
+            {
+                "word": "Cringe",
+                "hint": "Awkward"
+            },
+            {
+                "word": "Homework",
+                "hint": "Pain"
+            },
+            {
+                "word": "Exam",
+                "hint": "Stress"
+            },
+            {
+                "word": "Boss",
+                "hint": "Meeting"
+            },
+            {
+                "word": "Traffic",
+                "hint": "Late"
+            },
+            {
+                "word": "Alarm",
+                "hint": "Snooze"
+            },
+            {
+                "word": "Mosquito",
+                "hint": "Bite"
+            },
+            {
+                "word": "Sloth",
+                "hint": "Slow"
+            },
+            {
+                "word": "Panda",
+                "hint": "Lazy"
+            },
+            {
+                "word": "Chicken",
+                "hint": "Dance"
+            },
+            {
+                "word": "Mic Drop",
+                "hint": "Boom"
+            }
+        ],
+        "Adults Only (18+)": [
+            {
+                "word": "Wine",
+                "hint": "Red"
+            },
+            {
+                "word": "Beer",
+                "hint": "Foam"
+            },
+            {
+                "word": "Whiskey",
+                "hint": "Shots"
+            },
+            {
+                "word": "Vodka",
+                "hint": "Clear"
+            },
+            {
+                "word": "Cocktail",
+                "hint": "Mix"
+            },
+            {
+                "word": "Hangover",
+                "hint": "Headache"
+            },
+            {
+                "word": "Dating",
+                "hint": "App"
+            },
+            {
+                "word": "Tinder",
+                "hint": "Swipe"
+            },
+            {
+                "word": "Breakup",
+                "hint": "Ex"
+            },
+            {
+                "word": "Marriage",
+                "hint": "Ring"
+            },
+            {
+                "word": "Divorce",
+                "hint": "Lawyer"
+            },
+            {
+                "word": "Mortgage",
+                "hint": "Loan"
+            },
+            {
+                "word": "Credit Card",
+                "hint": "Debt"
+            },
+            {
+                "word": "Salary",
+                "hint": "Payday"
+            },
+            {
+                "word": "Taxes",
+                "hint": "Deadline"
+            },
+            {
+                "word": "Boss",
+                "hint": "Promotion"
+            },
+            {
+                "word": "Office Party",
+                "hint": "Awkward"
+            },
+            {
+                "word": "Overtime",
+                "hint": "Late"
+            },
+            {
+                "word": "Vacation",
+                "hint": "Leave"
+            },
+            {
+                "word": "Retirement",
+                "hint": "Pension"
+            },
+            {
+                "word": "Gym",
+                "hint": "Membership"
+            },
+            {
+                "word": "Diet",
+                "hint": "Calories"
+            },
+            {
+                "word": "Coffee",
+                "hint": "Addicted"
+            },
+            {
+                "word": "Energy Drink",
+                "hint": "Boost"
+            },
+            {
+                "word": "Midlife Crisis",
+                "hint": "SportsCar"
+            },
+            {
+                "word": "Insurance",
+                "hint": "Policy"
+            },
+            {
+                "word": "Rent",
+                "hint": "Monthly"
+            },
+            {
+                "word": "Apartment",
+                "hint": "Lease"
+            },
+            {
+                "word": "Baby",
+                "hint": "Sleepless"
+            },
+            {
+                "word": "Parenting",
+                "hint": "Responsibility"
+            },
+            {
+                "word": "Therapy",
+                "hint": "Session"
+            },
+            {
+                "word": "Deadline",
+                "hint": "Pressure"
+            },
+            {
+                "word": "Networking",
+                "hint": "LinkedIn"
+            },
+            {
+                "word": "Side Hustle",
+                "hint": "ExtraIncome"
+            },
+            {
+                "word": "Stocks",
+                "hint": "Market"
+            },
+            {
+                "word": "Crypto",
+                "hint": "Volatile"
+            },
+            {
+                "word": "Bitcoin",
+                "hint": "Digital"
+            },
+            {
+                "word": "Loan",
+                "hint": "Interest"
+            },
+            {
+                "word": "EMI",
+                "hint": "Installment"
+            },
+            {
+                "word": "Hangry",
+                "hint": "Mood"
+            },
+            {
+                "word": "Nightclub",
+                "hint": "DJ"
+            },
+            {
+                "word": "Bartender",
+                "hint": "Tip"
+            },
+            {
+                "word": "Casino",
+                "hint": "Gamble"
+            },
+            {
+                "word": "Poker",
+                "hint": "Bluff"
+            },
+            {
+                "word": "Password",
+                "hint": "Secure"
+            },
+            {
+                "word": "WiFi",
+                "hint": "Router"
+            },
+            {
+                "word": "Streaming",
+                "hint": "Binge"
+            },
+            {
+                "word": "Subscription",
+                "hint": "Monthly"
+            },
+            {
+                "word": "Luxury",
+                "hint": "Expensive"
+            },
+            {
+                "word": "Spa",
+                "hint": "Relax"
+            }
         ]
     }
 }

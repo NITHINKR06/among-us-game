@@ -46,9 +46,7 @@ interface WordWithHint {
   hint: string
 }
 
-// Flatten all categories into a single list for now
-const WORD_DATABASE: WordWithHint[] = Object.values(WORD_DATA.categories).flat() as WordWithHint[]
-
+const ALL_CATEGORIES = Object.keys(WORD_DATA.categories)
 
 type GamePhase = 'setup' | 'card-reveal' | 'discussion' | 'revealed'
 
@@ -62,6 +60,12 @@ export default function ImpostorGame() {
   const [currentHint, setCurrentHint] = useState('')
   const [impostor, setImpostor] = useState<Player | null>(null)
   const [currentPlayerIdx, setCurrentPlayerIdx] = useState(0)
+
+  // Category Selection State
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(
+    ALL_CATEGORIES.filter(cat => !cat.includes("Adults Only") && !cat.includes("Tricky"))
+  )
+  const [showCategories, setShowCategories] = useState(false)
 
   // New State for Hold-to-Reveal
   const [isHolding, setIsHolding] = useState(false)
@@ -101,6 +105,14 @@ export default function ImpostorGame() {
 
   // --- Logic ---
 
+  const toggleCategory = (cat: string) => {
+    setSelectedCategories(prev =>
+      prev.includes(cat)
+        ? prev.filter(c => c !== cat)
+        : [...prev, cat]
+    )
+  }
+
   const addPlayer = () => {
     if (playerNameInput.trim() && players.length < 16) {
       setPlayers([...players, {
@@ -119,15 +131,31 @@ export default function ImpostorGame() {
 
   const startGame = () => {
     if (players.length < 3) return
+    if (selectedCategories.length === 0) {
+      alert("Please select at least one word category!")
+      return
+    }
 
-    let wordData = WORD_DATABASE[Math.floor(Math.random() * WORD_DATABASE.length)]
+    // Flatten categories based on selection
+    const activeWords: WordWithHint[] = selectedCategories.flatMap(cat =>
+      (WORD_DATA.categories as Record<string, WordWithHint[]>)[cat] || []
+    )
 
-    // Avoid repeats until all words used
-    if (usedWords.size < WORD_DATABASE.length) {
-      while (usedWords.has(wordData.word)) {
-        wordData = WORD_DATABASE[Math.floor(Math.random() * WORD_DATABASE.length)]
-      }
-    } else {
+    if (activeWords.length === 0) return // Should not happen if categories checked
+
+    let wordData = activeWords[Math.floor(Math.random() * activeWords.length)]
+
+    // Avoid repeats until all words used (logic simplified for dynamic categories)
+    // If usedWords contains current word, try to find another.
+    // Since active list changes, strict "all used" check is complex, so we just try 10 times to find a new one.
+    let attempts = 0
+    while (usedWords.has(wordData.word) && attempts < 10) {
+      wordData = activeWords[Math.floor(Math.random() * activeWords.length)]
+      attempts++
+    }
+
+    // If we failed to find a unique word after 10 tries, we assume we exhausted most/all, so clear history
+    if (attempts >= 10) {
       setUsedWords(new Set())
     }
 
@@ -224,7 +252,7 @@ export default function ImpostorGame() {
   // --- Render Helpers ---
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100 font-sans selection:bg-rose-500/30 selection:text-white overflow-hidden">
+    <div className="min-h-screen bg-neutral-950 text-neutral-100 font-sans selection:bg-rose-500/30 selection:text-white overflow-hidden touch-manipulation">
 
       {/* Background Ambience */}
       <div className="fixed inset-0 pointer-events-none">
@@ -232,7 +260,7 @@ export default function ImpostorGame() {
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-rose-900/10 rounded-full blur-[100px]" />
       </div>
 
-      <div className="max-w-md mx-auto min-h-screen flex flex-col p-4 relative z-10">
+      <div className="max-w-md mx-auto min-h-screen flex flex-col p-3 sm:p-4 relative z-10">
 
         {/* Header */}
         <header className="py-6 flex flex-col items-center justify-center">
@@ -316,10 +344,57 @@ export default function ImpostorGame() {
                 </div>
               </Card>
 
+              <Card className="bg-neutral-900/50 border-white/5 backdrop-blur-xl p-4 overflow-hidden shadow-2xl shadow-black/50 space-y-4">
+                <button
+                  onClick={() => setShowCategories(!showCategories)}
+                  className="w-full flex items-center justify-between text-left font-bold text-neutral-300 hover:text-white transition-colors py-2 active:scale-[0.98] transition-transform"
+                >
+                  <span className="flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-rose-500" />
+                    Word Categories <span className="text-xs font-normal text-neutral-500">({selectedCategories.length} selected)</span>
+                  </span>
+                  <span className={`text-xs text-neutral-500 transition-transform duration-300 ${showCategories ? 'rotate-180' : ''}`}>▼</span>
+                </button>
+
+                {showCategories && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 animate-in slide-in-from-top-2 duration-300 pt-2 border-t border-white/5 max-h-[30vh] overflow-y-auto scrollbar-thin scrollbar-thumb-neutral-800 pr-1">
+                    {ALL_CATEGORIES.map(cat => {
+                      const isSelected = selectedCategories.includes(cat)
+                      const isAdult = cat.includes("Adults Only")
+                      const isTricky = cat.includes("Tricky") || cat.includes("Hard")
+
+                      return (
+                        <button
+                          key={cat}
+                          onClick={() => toggleCategory(cat)}
+                          className={`
+                                        relative overflow-hidden text-left px-3 py-3 rounded-lg border text-xs font-bold transition-all duration-200 touch-manipulation
+                                        ${isSelected
+                              ? (isAdult ? 'bg-rose-900/20 border-rose-500/50 text-rose-200' : 'bg-white/10 border-white/20 text-white')
+                              : 'bg-neutral-950 border-transparent text-neutral-500 hover:bg-neutral-900 hover:text-neutral-300'
+                            }
+                                    `}
+                        >
+                          <div className="flex items-center gap-2 relative z-10">
+                            <div className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${isSelected ? 'border-transparent bg-white text-black' : 'border-neutral-700'}`}>
+                              {isSelected && <Check className="w-3 h-3" />}
+                            </div>
+                            <span>{cat}</span>
+                            {isAdult && <span className="ml-auto text-[9px] uppercase tracking-wider bg-rose-500 text-white px-1.5 py-0.5 rounded-sm">18+</span>}
+                            {isTricky && <span className="ml-auto text-[9px] uppercase tracking-wider bg-purple-500 text-white px-1.5 py-0.5 rounded-sm">Hard</span>}
+                          </div>
+                          {isSelected && <div className={`absolute inset-0 opacity-10 ${isAdult ? 'bg-rose-500' : 'bg-white'}`} />}
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
+              </Card>
+
               <Button
                 onClick={startGame}
-                disabled={players.length < 3}
-                className="w-full h-16 text-lg font-black tracking-widest uppercase bg-neutral-100 text-black hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-[0_0_30px_rgba(255,255,255,0.1)] rounded-xl"
+                disabled={players.length < 3 || selectedCategories.length === 0}
+                className="w-full h-16 text-lg font-black tracking-widest uppercase bg-neutral-100 text-black hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-[0_0_30px_rgba(255,255,255,0.1)] rounded-xl active:scale-[0.98] touch-manipulation"
               >
                 Initialize Game
               </Button>
@@ -361,6 +436,8 @@ export default function ImpostorGame() {
                   onTouchEnd={stopholding}
                   // Prevent context menu
                   onContextMenu={(e) => e.preventDefault()}
+                  // Prevent text selection explicitly style
+                  style={{ WebkitUserSelect: 'none', userSelect: 'none', WebkitTouchCallout: 'none' }}
                 >
                   {/* SCANLINE EFFECT */}
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/5 to-transparent h-[20%] w-full animate-[scan_2s_ease-in-out_infinite] pointer-events-none opacity-20" />
