@@ -1,0 +1,398 @@
+{
+    "categories": {
+        "Furniture & Decor": [
+            {
+                "word": "Mirror",
+                "hint": "Reflection"
+            },
+            {
+                "word": "Pillow",
+                "hint": "Sleep"
+            },
+            {
+                "word": "Chair",
+                "hint": "Sit"
+            },
+            {
+                "word": "Table",
+                "hint": "Surface"
+            },
+            {
+                "word": "Door",
+                "hint": "Entrance"
+            },
+            {
+                "word": "Window",
+                "hint": "Glass"
+            },
+            {
+                "word": "Bed",
+                "hint": "Rest"
+            },
+            {
+                "word": "Sofa",
+                "hint": "Comfort"
+            },
+            {
+                "word": "Curtain",
+                "hint": "Cover"
+            },
+            {
+                "word": "Carpet",
+                "hint": "Floor"
+            },
+            {
+                "word": "Frame",
+                "hint": "Photo"
+            },
+            {
+                "word": "Shelf",
+                "hint": "Store"
+            },
+            {
+                "word": "Drawer",
+                "hint": "Pull"
+            }
+        ],
+        "Electronics & Appliances": [
+            {
+                "word": "Alarm Clock",
+                "hint": "Morning"
+            },
+            {
+                "word": "Refrigerator",
+                "hint": "Cold"
+            },
+            {
+                "word": "Television",
+                "hint": "Screen"
+            },
+            {
+                "word": "Fan",
+                "hint": "Air"
+            },
+            {
+                "word": "Air Conditioner",
+                "hint": "Cool"
+            },
+            {
+                "word": "Heater",
+                "hint": "Warm"
+            },
+            {
+                "word": "Clock",
+                "hint": "Time"
+            },
+            {
+                "word": "Stove",
+                "hint": "Heat"
+            },
+            {
+                "word": "Microwave",
+                "hint": "Reheat"
+            },
+            {
+                "word": "Oven",
+                "hint": "Bake"
+            },
+            {
+                "word": "Blender",
+                "hint": "Mix"
+            },
+            {
+                "word": "Toaster",
+                "hint": "Bread"
+            },
+            {
+                "word": "Iron",
+                "hint": "Clothes"
+            },
+            {
+                "word": "Washing Machine",
+                "hint": "Laundry"
+            },
+            {
+                "word": "Dryer",
+                "hint": "Dry"
+            },
+            {
+                "word": "Remote",
+                "hint": "Control"
+            },
+            {
+                "word": "Charger",
+                "hint": "Battery"
+            },
+            {
+                "word": "Extension Cord",
+                "hint": "Power"
+            },
+            {
+                "word": "Flashlight",
+                "hint": "Dark"
+            },
+            {
+                "word": "Battery",
+                "hint": "Energy"
+            },
+            {
+                "word": "Light Bulb",
+                "hint": "Bright"
+            },
+            {
+                "word": "Switch",
+                "hint": "On"
+            },
+            {
+                "word": "Doorbell",
+                "hint": "Ring"
+            }
+        ],
+        "Kitchen & Dining": [
+            {
+                "word": "Bottle",
+                "hint": "Water"
+            },
+            {
+                "word": "Cup",
+                "hint": "Drink"
+            },
+            {
+                "word": "Plate",
+                "hint": "Food"
+            },
+            {
+                "word": "Spoon",
+                "hint": "Soup"
+            },
+            {
+                "word": "Fork",
+                "hint": "Prongs"
+            },
+            {
+                "word": "Knife",
+                "hint": "Cut"
+            },
+            {
+                "word": "Pan",
+                "hint": "Cook"
+            },
+            {
+                "word": "Pot",
+                "hint": "Boil"
+            },
+            {
+                "word": "Thermos",
+                "hint": "Hot"
+            },
+            {
+                "word": "Water Filter",
+                "hint": "Pure"
+            }
+        ],
+        "Personal Items & Accessories": [
+            {
+                "word": "Umbrella",
+                "hint": "Rain"
+            },
+            {
+                "word": "Wallet",
+                "hint": "Money"
+            },
+            {
+                "word": "Key",
+                "hint": "Lock"
+            },
+            {
+                "word": "Phone",
+                "hint": "Call"
+            },
+            {
+                "word": "Watch",
+                "hint": "Wrist"
+            },
+            {
+                "word": "Shoes",
+                "hint": "Feet"
+            },
+            {
+                "word": "Slippers",
+                "hint": "Indoor"
+            },
+            {
+                "word": "Backpack",
+                "hint": "Carry"
+            },
+            {
+                "word": "Glasses",
+                "hint": "Vision"
+            },
+            {
+                "word": "Helmet",
+                "hint": "Safety"
+            },
+            {
+                "word": "Umbrella Stand",
+                "hint": "Holder"
+            },
+            {
+                "word": "Passport",
+                "hint": "Travel"
+            },
+            {
+                "word": "Credit Card",
+                "hint": "Payment"
+            }
+        ],
+        "Stationery & Office": [
+            {
+                "word": "Laptop",
+                "hint": "Work"
+            },
+            {
+                "word": "Scissors",
+                "hint": "Paper"
+            },
+            {
+                "word": "Pen",
+                "hint": "Write"
+            },
+            {
+                "word": "Pencil",
+                "hint": "Erase"
+            },
+            {
+                "word": "Notebook",
+                "hint": "Notes"
+            },
+            {
+                "word": "Book",
+                "hint": "Read"
+            },
+            {
+                "word": "Stapler",
+                "hint": "Paper"
+            },
+            {
+                "word": "Tape",
+                "hint": "Stick"
+            },
+            {
+                "word": "Glue",
+                "hint": "Bond"
+            },
+            {
+                "word": "Ruler",
+                "hint": "Measure"
+            },
+            {
+                "word": "Calculator",
+                "hint": "Math"
+            },
+            {
+                "word": "Calendar",
+                "hint": "Date"
+            }
+        ],
+        "Hygiene & Bathroom": [
+            {
+                "word": "Toothbrush",
+                "hint": "Teeth"
+            },
+            {
+                "word": "Comb",
+                "hint": "Hair"
+            },
+            {
+                "word": "Shampoo",
+                "hint": "Wash"
+            },
+            {
+                "word": "Soap",
+                "hint": "Clean"
+            },
+            {
+                "word": "Towel",
+                "hint": "Dry"
+            },
+            {
+                "word": "Bucket",
+                "hint": "Water"
+            },
+            {
+                "word": "Tap",
+                "hint": "Flow"
+            },
+            {
+                "word": "Sink",
+                "hint": "Wash"
+            },
+            {
+                "word": "Toilet",
+                "hint": "Bathroom"
+            },
+            {
+                "word": "Nail Cutter",
+                "hint": "Trim"
+            },
+            {
+                "word": "Razor",
+                "hint": "Shave"
+            },
+            {
+                "word": "Deodorant",
+                "hint": "Fresh"
+            },
+            {
+                "word": "Perfume",
+                "hint": "Fragrance"
+            }
+        ],
+        "Tools & Utility": [
+            {
+                "word": "Broom",
+                "hint": "Sweep"
+            },
+            {
+                "word": "Mop",
+                "hint": "Floor"
+            },
+            {
+                "word": "Dustbin",
+                "hint": "Trash"
+            },
+            {
+                "word": "Trash Bag",
+                "hint": "Garbage"
+            },
+            {
+                "word": "Screwdriver",
+                "hint": "Tighten"
+            },
+            {
+                "word": "Hammer",
+                "hint": "Nail"
+            },
+            {
+                "word": "Laundry Basket",
+                "hint": "Clothes"
+            },
+            {
+                "word": "Lock",
+                "hint": "Secure"
+            },
+            {
+                "word": "Candle",
+                "hint": "Flame"
+            },
+            {
+                "word": "Hanger",
+                "hint": "Clothes"
+            },
+            {
+                "word": "Blanket",
+                "hint": "Cozy"
+            }
+        ]
+    }
+}

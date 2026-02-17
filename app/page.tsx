@@ -8,6 +8,8 @@ import { Users, UserPlus, RotateCcw, Fingerprint, Check, X, ShieldAlert, Sparkle
 
 // --- Types & Constants ---
 
+import WORD_DATA from './data/words.json'
+
 interface Player {
   id: string
   name: string
@@ -44,60 +46,9 @@ interface WordWithHint {
   hint: string
 }
 
-const WORD_DATABASE: WordWithHint[] = [
-  // Objects & Everyday Items
-  { word: 'Mirror', hint: 'Reverse' },
-  { word: 'Salad', hint: 'Leaves' },
-  { word: 'Duster', hint: 'Class' },
-  { word: 'Umbrella', hint: 'Rain' },
-  { word: 'Clock', hint: 'Time' },
-  { word: 'Pillow', hint: 'Sleep' },
-  { word: 'Shoe', hint: 'Walk' },
-  { word: 'Key', hint: 'Lock' },
-  { word: 'Phone', hint: 'Call' },
-  { word: 'Book', hint: 'Read' },
-  { word: 'Chair', hint: 'Sit' },
-  { word: 'Table', hint: 'Legs' },
-  { word: 'Window', hint: 'Glass' },
-  { word: 'Door', hint: 'Knob' },
-  { word: 'Spoon', hint: 'Soup' },
+// Flatten all categories into a single list for now
+const WORD_DATABASE: WordWithHint[] = Object.values(WORD_DATA.categories).flat() as WordWithHint[]
 
-  // Nature
-  { word: 'Moon', hint: 'Tides' },
-  { word: 'Sun', hint: 'Heat' },
-  { word: 'Fire', hint: 'Ash' },
-  { word: 'Water', hint: 'Wet' },
-  { word: 'Tree', hint: 'Roots' },
-  { word: 'Cloud', hint: 'White' },
-  { word: 'Snow', hint: 'Cold' },
-  { word: 'Flower', hint: 'Petal' },
-  { word: 'Grass', hint: 'Green' },
-  { word: 'Sand', hint: 'Beach' },
-
-  // Animals
-  { word: 'Cat', hint: 'Purr' },
-  { word: 'Dog', hint: 'Bark' },
-  { word: 'Bird', hint: 'Fly' },
-  { word: 'Fish', hint: 'Swim' },
-  { word: 'Snake', hint: 'Hiss' },
-  { word: 'Cow', hint: 'Moo' },
-  { word: 'Pig', hint: 'Mud' },
-
-  // Vehicles
-  { word: 'Car', hint: 'Drive' },
-  { word: 'Plane', hint: 'Fly' },
-  { word: 'Boat', hint: 'Sail' },
-  { word: 'Train', hint: 'Track' },
-  { word: 'Bike', hint: 'Pedal' },
-
-  // Food
-  { word: 'Bread', hint: 'Yeast' },
-  { word: 'Apple', hint: 'Pie' },
-  { word: 'Egg', hint: 'Shell' },
-  { word: 'Milk', hint: 'Cow' },
-  { word: 'Cake', hint: 'Candle' },
-  { word: 'Pizza', hint: 'Cheese' },
-]
 
 type GamePhase = 'setup' | 'card-reveal' | 'discussion' | 'revealed'
 
